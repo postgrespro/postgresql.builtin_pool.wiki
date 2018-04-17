@@ -55,10 +55,12 @@ Below are results for read-only pgbench (-S):
 
 ***
 
-`#Connections\kTPS    Vanilla Postgres     Session pool size 256`
-    `1k 	                  1300 	              1505`
-   `10k                     633                1519`
-  `100k	                     - 	              1425`
+`
+#Connections\kTPS    Vanilla Postgres     Session pool size 256
+    1k 	                  1300 	              1505
+   10k                     633                1519
+  100k	                     - 	              1425
+`
 
 ***
 As you can see, connection pooling allows to prevent degrade of performance for increasing number of connections.
