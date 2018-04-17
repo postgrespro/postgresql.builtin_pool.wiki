@@ -46,6 +46,22 @@ By default session pooling is switched of. To enable it assign non zero value to
 If you wan to pool connections to different databases/users, then use **session_pool_ports**. When it is zero, then session pol is create for main PostgreSQL port. If it non-zero, then standard port will be used only for dedicated backends.
 
 
+# Performance
+
+Internal connection pooling allows to use prepared statements which itself increase speed up to 2 times on OLTP queries. Also it allows to handle large number connections with limited number of active backends.
+Large number of backends cause significant degrade of Postgres performance because of increasing size of procarray, snapshots,... and high contention for resources between active transactions.
+
+Below are results for read-only pgbench (-S):
+
+***
+
+#Connections\kTPS    Vanilla Postgres     Session pool size 256
+    1k 	                  1300 	              1505
+   10k                     633                1519
+  100k	                     - 	              1425
+
+***
+As you can see, connection pooling allows to prevent degrade of performance for increasing number of connections.
 
 
 
