@@ -24,6 +24,7 @@ no need to suspend/resume transaction state, static variables, ....
 6. To support prepared statements, we append session identifier to the name of the statement. So prepared statements of different sessions will not interleave. As far as session is bounded to the backend, it is possible to use prepared statements.
 7. Each session has its own copy of non-default GUCs, so it is possible to use session variables for pooled connections.
 8. Temporary tables are supported by creating private temporary tablespace for each session.
+9. All pooled sessions are sharing the same local backend's caches and state of static variable. So it is assumed that their content is valid for all sessions executed by this backend.
 
 As a result built-in session pool supports:
 * Prepared statements
@@ -32,7 +33,19 @@ As a result built-in session pool supports:
 
 Restrictions:
 * Long living transaction will block any other transactions scheduled for this worker. Waiting for user actions inside transactions is completely incompatible with this approach. It is possible to use "idle_in_transaction_session_timeout" variable to detect and abort such transactions.
-* Session worker can manage connections only to one database under the same user. Otherwise it will be necessary to cleanup caches at each reschedule. And reading startup package and authentication is done by backend, not by postmaster. So at the moment of scheduling connection to one of the workers, postmaster doesn't know to which database and  under which user it will be connected.
+* Session worker can manage connections only to one database under the same user. Otherwise it will be necessary to cleanup caches at each reschedule. And reading startup package and authentication is done by backend, not by postmaster. So at the moment of scheduling connection to one of the workers, postmaster doesn't know to which database and  under which user it will be connected. The current solution is to create several session pools and accept connection to each pool at separate port. All connections to the particular port should access the same database under the same user, otherwise connection will be rejected. 
+
+# Configuration
+
+Built-in page pool is controlled by the following GUC variables:
+* **max_sessions** Maximal number of client sessions which can be handled by one backend if session pooling is switched on. In theory it can be arbitrary large. Right now at Unix it is used for specifying epoll event set size. But managing too larger number of connections by one backend may suffer performance because just one transaction can be executed by backend at each moment of time. Default value is 1000.
+* **session_pool_size** Maximal number of workers (backends) in one connection pool. Zero (default) value of this parameter disable connection pooling. Workers are started on demand and never terminated (even if last connection to the worker is dropped). Pooling is done only after all **session_pool_size** workers were launched.
+* **session_pool_ports** Number of extra ports which PostgreSQL will listen to accept client session. Each such port has separate session pool. It is intended that each port corresponds to some particular database/user combination, so that all backends in this session pool will handle connection accessing this database. If **session_pool_ports** is non zero then postmaster will always spawn dedicated (non-pooling) backends at the main Postgres port. If **session_pool_ports** is zero and **session_pool_size** is not zero, then sessions (pooled connection) will be also accepted at main port. Session pool ports are allocated sequentially: if Postgres main port is 5432 and session_pool_ports is 2, then ports 5433 and 5434 will be used for connection pooling.
+
+By default session pooling is switched of. To enable it assign non zero value to **session_pool_size**.
+If you wan to pool connections to different databases/users, then use **session_pool_ports**. When it is zero, then session pol is create for main PostgreSQL port. If it non-zero, then standard port will be used only for dedicated backends.
+
+
 
 
 
