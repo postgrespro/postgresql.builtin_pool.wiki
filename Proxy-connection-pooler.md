@@ -30,34 +30,58 @@ The main differences with pgbouncer&K are that:
 
 
 Some performance results (pgbench -S -n):
-
-<table>
-<tr><th>Connections</th><th>Proxy</th></tr>
-<tr><th>Connections</th><th>Proxy</th></tr>
-<tr><th>Connections</th><th>Proxy</th></tr>
-</table>
-
-
-
-	Proxy/SSL
-	Direct
-	Direct/SSL
-1
-	13752
-	12396
-	17443
-	15762
-10
-	53415
-	59615
-	68334
-	85885
-1000
-	60152
-	20445
-	60003
-	24047
-
+    <table border="1">
+      <tbody>
+        <tr>
+          <td valign="top">#Connections<br>
+          </td>
+          <td valign="top">Proxy<br>
+          </td>
+          <td valign="top">Proxy/SSL<br>
+          </td>
+          <td valign="top">Direct<br>
+          </td>
+          <td valign="top">Direct/SSL<br>
+          </td>
+        </tr>
+        <tr>
+          <td valign="top">1<br>
+          </td>
+          <td valign="top" align="right">13752<br>
+          </td>
+          <td valign="top" align="right">12396<br>
+          </td>
+          <td valign="top" align="right">17443<br>
+          </td>
+          <td valign="top" align="right">15762<br>
+          </td>
+        </tr>
+        <tr>
+          <td valign="top">10<br>
+          </td>
+          <td valign="top" align="right">53415<br>
+          </td>
+          <td valign="top" align="right">59615<br>
+          </td>
+          <td valign="top" align="right">68334<br>
+          </td>
+          <td valign="top" align="right">85885<br>
+          </td>
+        </tr>
+        <tr>
+          <td valign="top">1000<br>
+          </td>
+          <td valign="top" align="right">60152<br>
+          </td>
+          <td valign="top" align="right">20445<br>
+          </td>
+          <td valign="top" align="right">60003<br>
+          </td>
+          <td valign="top" align="right">24047<br>
+          </td>
+        </tr>
+      </tbody>
+    </table>
 
 Proxy configuration is the following:
 
