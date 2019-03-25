@@ -32,7 +32,7 @@ The main differences with pgbouncer&K are that:
 Some performance results (pgbench -S -n):
 
 Proxy configuration is the following:
-    <table width="467" 
+    <table
       border="1">
       <tbody>
         <tr>
@@ -86,7 +86,7 @@ Proxy configuration is the following:
       </tbody>
     </table>
 
-
+`
 session_pool_size = 4
 connection_proxies = 2
 
@@ -102,7 +102,7 @@ The main things I have added are:
 1. Mechanism for sending socket to a process (needed to redirect connection to proxy)
 2. Support of edge pooling mode for epoll (needed to multiplex reads and writes)
 3. Library libpqconn for establishing libpq connection from core
-
+`
 
 Proxy version of built-in connection pool is in conn_proxy branch in the following GIT repository:
     https://github.com/postgrespro/postgresql.builtin_pool.git
