@@ -31,7 +31,8 @@ The main differences with pgbouncer&K are that:
 
 Some performance results (pgbench -S -n):
 
-    <table border="1">
+    <table border="1"> 
+      <tbody>
         <tr>
           <td valign="top">#Connections</td>
           <td valign="top">Proxy</td>
@@ -61,6 +62,7 @@ Some performance results (pgbench -S -n):
           <td valign="top" align="right">60003</td>
           <td valign="top" align="right">24047</td>
         </tr>
+      </tbody>
     </table>
 
 Proxy configuration is the following:
