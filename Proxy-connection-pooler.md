@@ -33,52 +33,33 @@ Some performance results (pgbench -S -n):
 
     <table border="1">
         <tr>
-          <td valign="top">#Connections<br>
-          </td>
-          <td valign="top">Proxy<br>
-          </td>
-          <td valign="top">Proxy/SSL<br>
-          </td>
-          <td valign="top">Direct<br>
-          </td>
-          <td valign="top">Direct/SSL<br>
-          </td>
+          <td valign="top">#Connections</td>
+          <td valign="top">Proxy</td>
+          <td valign="top">Proxy/SSL</td>
+          <td valign="top">Direct</td>
+          <td valign="top">Direct/SSL</td>
         </tr>
         <tr>
-          <td valign="top">1<br>
-          </td>
-          <td valign="top" align="right">13752<br>
-          </td>
-          <td valign="top" align="right">12396<br>
-          </td>
-          <td valign="top" align="right">17443<br>
-          </td>
-          <td valign="top" align="right">15762<br>
-          </td>
+          <td valign="top">1</td>
+          <td valign="top" align="right">13752</td>
+          <td valign="top" align="right">12396</td>
+          <td valign="top" align="right">17443</td>
+          <td valign="top" align="right">15762</td>
         </tr>
         <tr>
           <td valign="top">10<br>
           </td>
-          <td valign="top" align="right">53415<br>
-          </td>
-          <td valign="top" align="right">59615<br>
-          </td>
-          <td valign="top" align="right">68334<br>
-          </td>
-          <td valign="top" align="right">85885<br>
-          </td>
+          <td valign="top" align="right">53415</td>
+          <td valign="top" align="right">59615</td>
+          <td valign="top" align="right">68334</td>
+          <td valign="top" align="right">85885</td>
         </tr>
         <tr>
-          <td valign="top">1000<br>
-          </td>
-          <td valign="top" align="right">60152<br>
-          </td>
-          <td valign="top" align="right">20445<br>
-          </td>
-          <td valign="top" align="right">60003<br>
-          </td>
-          <td valign="top" align="right">24047<br>
-          </td>
+          <td valign="top">1000</td>
+          <td valign="top" align="right">60152</td>
+          <td valign="top" align="right">20445</td>
+          <td valign="top" align="right">60003</td>
+          <td valign="top" align="right">24047</td>
         </tr>
     </table>
 
