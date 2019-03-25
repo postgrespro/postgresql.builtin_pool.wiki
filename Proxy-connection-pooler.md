@@ -87,7 +87,6 @@ Proxy configuration is the following:
     </table>
 
 
-`
 session_pool_size = 4
 connection_proxies = 2
 
@@ -97,7 +96,6 @@ postgres=# select * from pg_pooler_state();
  1310 |         1 |             0 |       1 |          4 |                    0 | 10324739 |  9834981 |         156388
  1311 |         0 |             0 |       1 |          4 |                    0 | 10430566 |  9936634 |         158007
 (2 rows)
-`
 
 This implementation contains much less changes to Postgres core (it is more like invoking pgbouncer as Postgres worker).
 The main things I have added are:
