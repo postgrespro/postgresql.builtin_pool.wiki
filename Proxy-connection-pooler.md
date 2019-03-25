@@ -32,11 +32,12 @@ The main differences with pgbouncer&K are that:
 Some performance results (pgbench -S -n):
 
 Proxy configuration is the following:
+
     <table 
       border="1">
       <tbody>
         <tr>
-          <td valign="top">#Connections<br>
+          <td valign="top">Connections<br>
           </td>
           <td valign="top">Proxy<br>
           </td>
