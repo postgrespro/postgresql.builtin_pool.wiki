@@ -32,7 +32,7 @@ The main differences with pgbouncer&K are that:
 Some performance results (pgbench -S -n):
 
 Proxy configuration is the following:
-    <table 
+    <table width="467" 
       border="1">
       <tbody>
         <tr>
