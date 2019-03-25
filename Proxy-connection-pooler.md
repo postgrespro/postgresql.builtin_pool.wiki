@@ -103,7 +103,7 @@ The main things I have added are:
 3. Library libpqconn for establishing libpq connection from core
 </pre>
 
-Proxy version of built-in connection pool is in [conn_proxy](https://github.com/postgrespro/postgresql.builtin_pool/tree/conn_proxy)conn_proxy branch in the following GIT repository:
+Proxy version of built-in connection pool is in [conn_proxy](https://github.com/postgrespro/postgresql.builtin_pool/tree/conn_proxy) branch in the following GIT repository:
     https://github.com/postgrespro/postgresql.builtin_pool.git
 
 
