@@ -1,16 +1,16 @@
 Below are results of benchmarking of different connection poolers.
 
-Hardware configuration:
+### Hardware configuration:
    Intel(R) Xeon(R) CPU           X5675  @ 3.07GHz
    24 cores (12 physical)
    50 GB RAM
 
-Tests:
+### Tests:
      pgbench read-write (scale 1): performance is mostly limited by disk throughput
      pgbench select-only (scale 1): performance is mostly limited by efficient utilization of CPU by all workers
      pgbench with YCSB-like workload with Zipf distribution: performance is mostly limited by lock contention
 
-Participants:
+### Participants:
     1. pgbouncer (16 and 32 pool size, transaction level pooling)
     2. Postgres Pro-EE connection poller: redirection of client connection to poll workers and maintaining of session contexts.
         16 and 32 connection pool size (number of worker backend).
