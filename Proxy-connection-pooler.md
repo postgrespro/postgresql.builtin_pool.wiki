@@ -31,8 +31,14 @@ The main differences with pgbouncer&K are that:
 
 Some performance results (pgbench -S -n):
 
-#Connections
-	Proxy
+<table>
+<tr><th>Connections</th><th>Proxy</th></tr>
+<tr><th>Connections</th><th>Proxy</th></tr>
+<tr><th>Connections</th><th>Proxy</th></tr>
+</table>
+
+
+
 	Proxy/SSL
 	Direct
 	Direct/SSL
